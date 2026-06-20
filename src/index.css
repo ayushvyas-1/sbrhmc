@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  scroll-behavior: auto;
+}
+
+html {
+  background: #14171A;
+}
+
+body {
+  @apply bg-ink text-paper font-body antialiased;
+  font-feature-settings: 'ss01' on, 'cv01' on;
+}
+
+::selection {
+  background: #D9622B;
+  color: #14171A;
+}
+
+/* thin scrollbar, industrial */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #14171A;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a4148;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D9622B;
+}
+
+@layer utilities {
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: theme('backgroundImage.grain');
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ---- Signature element: CAD/blueprint dimension line ---- */
+/* Mimics the dimension callouts seen on the workshop's own AutoCAD roller
+   drawings: a horizontal rule with tick-mark terminators and a centered
+   numeric label, used throughout the site as a recurring structural motif. */
+.dim-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+.dim-line .dim-rule {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.dim-line .dim-rule::before,
+.dim-line .dim-rule::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.dim-line .dim-rule::before {
+  left: 0;
+}
+.dim-line .dim-rule::after {
+  right: 0;
+}
+.dim-label {
+  font-family: theme('fontFamily.mono');
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.tick-edge {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    currentColor 0,
+    currentColor 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  width: 1px;
+  opacity: 0.25;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
